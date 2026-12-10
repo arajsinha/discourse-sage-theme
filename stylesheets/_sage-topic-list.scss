@@ -24,3 +24,9 @@
     color: inherit;
   }
 }
+
+// Breathing room above the topic title + its category/tags row, which
+// otherwise sits flush against the header on the full-bleed layout.
+#topic-title {
+  padding-block-start: 1.5rem;
+}
