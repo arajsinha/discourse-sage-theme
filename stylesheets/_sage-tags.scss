@@ -1,0 +1,62 @@
+// SAGE — Browse by tags: compact tag cards, smaller than domain cards so many
+// fit in a dense grid. Tokens only; BEM.
+.sage-tags {
+  &__heading {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-h3);
+    font-weight: var(--text-h3-font-weight);
+    line-height: var(--text-h3-line-height);
+    color: var(--color-text-primary);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  &__empty {
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+  }
+}
+
+.sage-tag-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-brand);
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-brand);
+  }
+
+  &__name {
+    font-size: var(--text-small);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__count {
+    flex-shrink: 0;
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+}

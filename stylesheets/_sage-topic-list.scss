@@ -1,0 +1,26 @@
+// SAGE — topic-list + topic-page color accents. Font (Inter) comes from the
+// site-wide --heading-font-family override in _base.scss; this points the
+// topic-list title color VARIABLES at the SAGE palette (overriding a variable
+// is specificity-proof vs. core's `a.title { color: var(--title-color) }`).
+// Discourse's own card layout is kept as-is. Tokens only.
+:root {
+  --title-color: var(--color-text-primary);
+  --title-color--read: var(--color-text-secondary);
+}
+
+// Green on hover/focus for the title links in any list.
+.topic-list-item a.title:hover,
+.topic-list-item a.title:focus,
+.latest-topic-list-item a.title:hover {
+  color: var(--color-brand);
+}
+
+// Topic page heading (the question title at the top of a thread).
+.topic-title h1,
+#topic-title h1 {
+  color: var(--color-text-primary);
+
+  a {
+    color: inherit;
+  }
+}
