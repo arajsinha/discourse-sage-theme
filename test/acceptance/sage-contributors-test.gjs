@@ -50,7 +50,9 @@ acceptance("SAGE theme | SageContributors", function (needs) {
     await visit("/");
 
     assert
-      .dom(".sage-contributors .sage-contributor:first-child .sage-contributor__username")
+      .dom(
+        ".sage-contributors .sage-contributor:first-child .sage-contributor__username"
+      )
       .hasText("alice", "first contributor username is rendered");
   });
 });

@@ -1,0 +1,110 @@
+// Responsive homepage: wide main (trending + unanswered) + a right rail
+// (reputation, tag picker, contributors). Two columns on desktop/tablet,
+// stacked on phones. box-sizing + width:100% keep the rail inside the
+// content area instead of overflowing the viewport.
+.sage-home--two-col {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 1.5rem;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+  padding: 1.5rem;
+
+  // Tablet / small laptop: narrower rail.
+  @media (width <= 1100px) {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  // Phone / portrait tablet: single column, rail below the main content.
+  @media (width <= 768px) {
+    grid-template-columns: 1fr;
+    padding: 0.75rem;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.sage-home__main,
+.sage-home__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.sage-reputation-box,
+.sage-tag-picker {
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+  background: var(--secondary);
+
+  &__heading {
+    margin: 0 0 0.5rem;
+    font-size: var(--font-0);
+  }
+}
+
+.sage-reputation-box {
+  &__total {
+    color: var(--tertiary);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &__tags {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__tag {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.2rem 0;
+    font-size: var(--font-down-1);
+  }
+
+  &__tag-score {
+    color: var(--primary-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__hint {
+    margin: 0.5rem 0 0;
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+  }
+}
+
+.sage-tag-picker__select {
+  width: 100%;
+}
+
+// Float the custom "Welcome" sidebar link above the default Topics link.
+// The community section list is a flexbox, so order:-1 lifts it to the top.
+.sidebar-section-content
+  .sidebar-section-link-wrapper:has([data-link-name="welcome"]) {
+  order: -1;
+}
+
+// Browse-by-domain cards sit in the narrow right rail now; stack them one per
+// row instead of the wide 3-column grid used in the main column.
+.sage-home__rail .sage-domains {
+  grid-template-columns: 1fr;
+
+  .sage-domain-card {
+    width: 100%;
+  }
+}

@@ -1,0 +1,48 @@
+// SAGE — Watched tags rail card: lists the current user's watched tags as
+// clickable pill links. Hidden for anonymous users. Tokens only; BEM.
+.sage-watched-tags {
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+  background: var(--secondary);
+  padding: 1rem 1.25rem;
+
+  &__heading {
+    margin: 0 0 0.5rem;
+    font-size: var(--font-0);
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    // wrapper for each pill; display handled by flex parent
+  }
+
+  &__link {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--primary-low);
+    border-radius: 1rem;
+    background: var(--primary-very-low);
+    color: var(--primary-high);
+    font-size: var(--font-down-1);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--tertiary-low);
+      color: var(--tertiary-hover);
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+  }
+}

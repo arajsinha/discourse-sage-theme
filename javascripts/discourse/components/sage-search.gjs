@@ -5,6 +5,7 @@ import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { settings, themePrefix } from "virtual:theme";
+import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
 
 export default class SageSearch extends Component {
@@ -53,9 +54,11 @@ export default class SageSearch extends Component {
           value={{this.query}}
           {{on "input" this.updateQuery}}
         />
-        <button class="sage-search__submit" type="submit">{{i18n
-            (themePrefix "sage.hero.search_submit")
-          }}</button>
+        <button
+          aria-label={{i18n (themePrefix "sage.hero.search_submit")}}
+          class="sage-search__submit"
+          type="submit"
+        >{{dIcon "magnifying-glass"}}</button>
       </form>
       {{#if this.chips}}
         <div class="sage-search__chips">
