@@ -94,6 +94,7 @@ en:
     # Activity rail
     activity_rail:
       heading: "Recent discussions"
+      see_all: "See all"
       empty: "No recent discussions."
     # Generic
     actions:

@@ -1,6 +1,6 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { settings, themePrefix } from "virtual:theme";
+import { themePrefix } from "virtual:theme";
 import { ajax } from "discourse/lib/ajax";
 import Category from "discourse/models/category";
 import dAgeWithTooltip from "discourse/ui-kit/helpers/d-age-with-tooltip";
@@ -23,8 +23,7 @@ export default class SageActivityRail extends Component {
     try {
       const response = await ajax("/latest.json");
       const list = response.topic_list?.topics ?? [];
-      const limit = settings.recent_limit ?? 6;
-      this.#topics.value = list.slice(0, limit).map((t) => this.#shape(t));
+      this.#topics.value = list.slice(0, 5).map((t) => this.#shape(t));
     } catch {
       this.#topics.value = [];
     }
@@ -41,11 +40,11 @@ export default class SageActivityRail extends Component {
   }
 
   <template>
-    <aside class="sage-activity-rail" ...attributes>
-      <h3 class="sage-activity-rail__heading">
-        {{i18n (themePrefix "sage.activity_rail.heading")}}
-      </h3>
-      {{#if this.topics.length}}
+    {{#if this.topics.length}}
+      <aside class="sage-activity-rail" ...attributes>
+        <h3 class="sage-activity-rail__heading">
+          {{i18n (themePrefix "sage.activity_rail.heading")}}
+        </h3>
         <ul class="sage-activity-rail__list">
           {{#each this.topics as |topic|}}
             <li class="sage-activity-row">
@@ -64,11 +63,10 @@ export default class SageActivityRail extends Component {
             </li>
           {{/each}}
         </ul>
-      {{else}}
-        <p class="sage-activity-rail__empty">
-          {{i18n (themePrefix "sage.activity_rail.empty")}}
-        </p>
-      {{/if}}
-    </aside>
+        <a class="sage-see-all" href="/latest">
+          {{i18n (themePrefix "sage.activity_rail.see_all")}}
+        </a>
+      </aside>
+    {{/if}}
   </template>
 }

@@ -24,10 +24,14 @@ export default class SageTrending extends Component {
       const response = await ajax("/top.json", {
         data: { period: "weekly" },
       });
-      const list = response.topic_list?.topics ?? [];
-      this.#topics.value = list
-        .slice(0, 5)
-        .map((t) => this.#shape(t));
+      let list = response.topic_list?.topics ?? [];
+      // On a quiet forum /top can be empty; fall back to latest so the
+      // Trending card still shows something rather than disappearing.
+      if (list.length === 0) {
+        const latest = await ajax("/latest.json");
+        list = latest.topic_list?.topics ?? [];
+      }
+      this.#topics.value = list.slice(0, 5).map((t) => this.#shape(t));
     } catch {
       this.#topics.value = [];
     }
