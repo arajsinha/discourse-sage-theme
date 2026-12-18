@@ -1,0 +1,94 @@
+// SageSearch rendered in the header (header-contents__after). The base styling
+// lives in _sage-hero.scss for the old hero placement; here we shrink it to fit
+// the header bar: single row, no chips, bounded width.
+// Center the header search over the whole bar, independent of the flex
+// siblings, so the auth buttons / icons keep their natural right-hand spot.
+// Core caps and centers .wrap (max-width + auto margins); on wide screens that
+// shoves the hamburger ~300px in. Force the header bar full-width and flush
+// left so the hamburger hugs the true left edge. !important overrides core's
+// centered-header rule.
+.d-header .wrap {
+  position: relative;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 0;
+}
+
+.d-header .sage-search {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  margin-block-start: 0;
+  width: min(40vw, 28rem);
+
+  &__form {
+    position: relative;
+    display: block;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.4rem 2.2rem 0.4rem 0.75rem; // right padding leaves room for the icon
+    font-size: var(--font-down-1);
+    line-height: 1.2;
+  }
+
+  // Search button becomes a magnifying-glass sitting inside the input's right edge.
+  &__submit {
+    position: absolute;
+    right: 0.25rem;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.4rem;
+    border: none;
+    background: transparent;
+    color: var(--tertiary);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--tertiary-hover, var(--tertiary));
+    }
+
+    .d-icon {
+      display: block;
+      color: inherit;
+    }
+  }
+
+  // Chips are a hero affordance; hide them in the compact header.
+  &__chips {
+    display: none;
+  }
+}
+
+// Hide core's far-right header search-menu magnifying glass — the SAGE search
+// field replaces it.
+.d-header .search-dropdown,
+.d-header .search-menu-wrapper {
+  display: none;
+}
+
+// Replace the default Discourse wordmark with the SAP logo. Hide the real
+// logo image and the text-logo fallback, then paint the SAP SVG onto the
+// home-logo link so it travels with the theme (no core logo setting needed).
+.d-header .home-logo-wrapper-outlet .logo-big,
+.d-header .home-logo-wrapper-outlet .logo-small,
+.d-header #site-text-logo {
+  display: none;
+}
+
+.d-header .home-logo-wrapper-outlet a,
+.d-header .title a {
+  display: inline-block;
+  width: 96px;
+  height: 36px;
+  background-image: url($sap-logo);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+}

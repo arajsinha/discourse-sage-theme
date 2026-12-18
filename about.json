@@ -8,6 +8,7 @@
   "minimum_discourse_version": null,
   "maximum_discourse_version": null,
   "assets": {
+    "sap-logo": "assets/sap-logo.svg",
     "font-inter-regular": "assets/fonts/Inter-Regular.woff2",
     "font-inter-medium": "assets/fonts/Inter-Medium.woff2",
     "font-inter-semibold": "assets/fonts/Inter-SemiBold.woff2",

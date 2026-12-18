@@ -33,6 +33,12 @@ en:
       stat_tiles:
         description: "Stat strip tiles: each tile has a key, a display label, and a source field (topics | posts | users | likes)."
   sage:
+    # Sidebar
+    sidebar:
+      welcome: "Welcome"
+    # Discovery navigation bar (Latest / New / Hot / …)
+    nav:
+      unanswered: "Unanswered"
     # Hero
     hero:
       search_placeholder: "Search knowledge units, questions, guides…"
@@ -46,10 +52,21 @@ en:
       heading: "Browse by SAP domain"
       items: "{{count}} items"
       empty: "No domains yet."
+    # Collections
+    collections:
+      heading: "Featured collections"
+      items: "{{count}} items"
+      see_all: "See all"
+      empty: "No collections yet."
+      page_title: "Collections"
     # Tags
     tags:
       heading: "Browse by tags"
       empty: "No tags yet."
+      placeholder: "Select a tag…"
+    reputation:
+      heading: "Reputation"
+      hint: "Earn reputation by asking and answering."
     # Trending
     trending:
       heading: "Trending"

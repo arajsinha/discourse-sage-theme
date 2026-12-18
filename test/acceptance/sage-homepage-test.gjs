@@ -123,7 +123,9 @@ acceptance("SAGE theme | Homepage integration", function (needs) {
     // Hero band: SageActivityRail
     assert
       .dom(".sage-activity-rail")
-      .exists(".sage-activity-rail (SageActivityRail) renders in the hero band");
+      .exists(
+        ".sage-activity-rail (SageActivityRail) renders in the hero band"
+      );
 
     // Domains row
     assert
@@ -139,7 +141,9 @@ acceptance("SAGE theme | Homepage integration", function (needs) {
       .exists(".sage-recent (SageRecent) renders in the 3-col band");
     assert
       .dom(".sage-contributors")
-      .exists(".sage-contributors (SageContributors) renders in the 3-col band");
+      .exists(
+        ".sage-contributors (SageContributors) renders in the 3-col band"
+      );
   });
 
   test("hero band renders two direct children: hero and activity rail", async function (assert) {
