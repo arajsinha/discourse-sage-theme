@@ -28,7 +28,7 @@ export default class SageUnanswered extends Component {
       const list = response.topic_list?.topics ?? [];
       this.#topics.value = list
         .filter((t) => this.#isUnanswered(t))
-        .slice(0, settings.recent_limit)
+        .slice(0, 5)
         .map((t) => this.#shape(t));
     } catch {
       this.#topics.value = [];
@@ -50,11 +50,11 @@ export default class SageUnanswered extends Component {
   }
 
   <template>
-    <section class="sage-unanswered" ...attributes>
-      <h3 class="sage-unanswered__heading">
-        {{i18n (themePrefix "sage.unanswered.heading")}}
-      </h3>
-      {{#if this.topics.length}}
+    {{#if this.topics.length}}
+      <section class="sage-unanswered" ...attributes>
+        <h3 class="sage-unanswered__heading">
+          {{i18n (themePrefix "sage.unanswered.heading")}}
+        </h3>
         <ul class="sage-unanswered__list">
           {{#each this.topics as |topic|}}
             <SageKnowledgeRow
@@ -64,11 +64,10 @@ export default class SageUnanswered extends Component {
             />
           {{/each}}
         </ul>
-      {{else}}
-        <p class="sage-unanswered__empty">
-          {{i18n (themePrefix "sage.unanswered.empty")}}
-        </p>
-      {{/if}}
-    </section>
+        <a class="sage-see-all" href="/c/sap-q-a/9/l/latest?solved=unsolved">
+          {{i18n (themePrefix "sage.unanswered.see_all")}}
+        </a>
+      </section>
+    {{/if}}
   </template>
 }

@@ -26,6 +26,22 @@
     font-size: var(--text-small);
     grid-column: 1 / -1;
   }
+
+  &__see-all {
+    grid-column: 1 / -1;
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-size: var(--text-small);
+    font-family: var(--font-sans);
+    color: var(--color-link);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      color: var(--color-link);
+    }
+  }
 }
 
 .sage-domain-card {

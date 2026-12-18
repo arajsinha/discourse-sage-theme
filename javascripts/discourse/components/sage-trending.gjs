@@ -26,7 +26,7 @@ export default class SageTrending extends Component {
       });
       const list = response.topic_list?.topics ?? [];
       this.#topics.value = list
-        .slice(0, settings.trending_limit)
+        .slice(0, 5)
         .map((t) => this.#shape(t));
     } catch {
       this.#topics.value = [];
@@ -44,11 +44,11 @@ export default class SageTrending extends Component {
   }
 
   <template>
-    <section class="sage-trending" ...attributes>
-      <h3 class="sage-trending__heading">
-        {{i18n (themePrefix "sage.trending.heading")}}
-      </h3>
-      {{#if this.topics.length}}
+    {{#if this.topics.length}}
+      <section class="sage-trending" ...attributes>
+        <h3 class="sage-trending__heading">
+          {{i18n (themePrefix "sage.trending.heading")}}
+        </h3>
         <ul class="sage-trending__list">
           {{#each this.topics as |topic|}}
             <SageKnowledgeRow
@@ -59,11 +59,10 @@ export default class SageTrending extends Component {
             />
           {{/each}}
         </ul>
-      {{else}}
-        <p class="sage-trending__empty">
-          {{i18n (themePrefix "sage.trending.empty")}}
-        </p>
-      {{/if}}
-    </section>
+        <a class="sage-see-all" href="/top">
+          {{i18n (themePrefix "sage.trending.see_all")}}
+        </a>
+      </section>
+    {{/if}}
   </template>
 }

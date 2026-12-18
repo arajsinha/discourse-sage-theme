@@ -26,7 +26,7 @@ export default class SageDomains extends Component {
     try {
       const response = await ajax("/categories.json");
       const all = response.category_list?.categories ?? [];
-      const limit = settings.domains_limit ?? 6;
+      const limit = 5;
       this.#domains.value = all
         .filter((c) => !c.parent_category_id)
         .slice(0, limit)
@@ -43,11 +43,11 @@ export default class SageDomains extends Component {
   }
 
   <template>
-    <section class="sage-domains" ...attributes>
-      <h3 class="sage-domains__heading">
-        {{i18n (themePrefix "sage.domains.heading")}}
-      </h3>
-      {{#if this.domains.length}}
+    {{#if this.domains.length}}
+      <section class="sage-domains" ...attributes>
+        <h3 class="sage-domains__heading">
+          {{i18n (themePrefix "sage.domains.heading")}}
+        </h3>
         {{#each this.domains as |domain|}}
           <a class="sage-domain-card" href="/c/{{domain.slug}}/{{domain.id}}">
             <span
@@ -64,11 +64,10 @@ export default class SageDomains extends Component {
             </span>
           </a>
         {{/each}}
-      {{else}}
-        <p class="sage-domains__empty">{{i18n
-            (themePrefix "sage.domains.empty")
-          }}</p>
-      {{/if}}
-    </section>
+        <a class="sage-domains__see-all" href="/categories">
+          {{i18n (themePrefix "sage.domains.see_all")}}
+        </a>
+      </section>
+    {{/if}}
   </template>
 }
