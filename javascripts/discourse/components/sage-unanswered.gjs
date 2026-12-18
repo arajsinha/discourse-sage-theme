@@ -64,7 +64,7 @@ export default class SageUnanswered extends Component {
             />
           {{/each}}
         </ul>
-        <a class="sage-see-all" href="/c/sap-q-a/9/l/latest?solved=unsolved">
+        <a class="sage-see-all" href="/c/sap-q-a/9?solved=no">
           {{i18n (themePrefix "sage.unanswered.see_all")}}
         </a>
       </section>
