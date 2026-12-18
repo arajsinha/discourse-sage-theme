@@ -64,6 +64,9 @@ en:
       heading: "Browse by tags"
       empty: "No tags yet."
       placeholder: "Select a tag…"
+    watched_tags:
+      heading: "Your watched tags"
+      empty: "You are not watching any tags yet."
     reputation:
       heading: "Reputation"
       hint: "Earn reputation by asking and answering."

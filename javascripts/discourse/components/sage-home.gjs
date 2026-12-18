@@ -6,6 +6,7 @@ import SageDomains from "./sage-domains.gjs";
 import SageReputation from "./sage-reputation.gjs";
 import SageTagPicker from "./sage-tag-picker.gjs";
 import SageTrending from "./sage-trending.gjs";
+import SageWatchedTags from "./sage-watched-tags.gjs";
 import SageUnanswered from "./sage-unanswered.gjs";
 
 export default <template>
@@ -22,6 +23,7 @@ export default <template>
     <aside class="sage-home__rail">
       <SageReputation />
       <SageTagPicker />
+      <SageWatchedTags />
       <SageContributors />
     </aside>
   </div>
