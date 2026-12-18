@@ -39,12 +39,16 @@ export default apiInitializer((api) => {
       }
   );
 
-  // "Unanswered" in the discovery navigation bar: unsolved topics in the
-  // SAP Q&A category (the discourse-solved plugin exposes this as a
-  // ?solved=unsolved filter rather than a standalone route in this version).
+  // "Unanswered" in the discovery navigation bar -> the SAP Q&A category
+  // filtered to unsolved topics. discourse-solved exposes this as a
+  // ?solved=no list filter (its own breadcrumb dropdown maps unsolved->"no").
+  // A plain `href` with a query string is not navigated client-side by the
+  // nav bar, so `customHref` computes the link and `forceActive` highlights it.
   api.addNavigationBarItem({
     name: "unanswered",
     displayName: i18n(themePrefix("sage.nav.unanswered")),
-    href: "/c/sap-q-a/9/l/latest?solved=unsolved",
+    customHref: () => "/c/sap-q-a/9?solved=no",
+    forceActive: (category, args, router) =>
+      router.currentURL === "/c/sap-q-a/9?solved=no",
   });
 });
