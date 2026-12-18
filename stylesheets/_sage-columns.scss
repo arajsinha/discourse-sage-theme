@@ -37,6 +37,22 @@
   }
 }
 
+// Shared "See all" link used by trending/recent/unanswered column sections.
+.sage-see-all {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: var(--text-small);
+  font-family: var(--font-sans);
+  color: var(--color-link);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    color: var(--color-link);
+  }
+}
+
 // Shared compact row — used by both columns.
 .sage-knowledge-row {
   display: flex;

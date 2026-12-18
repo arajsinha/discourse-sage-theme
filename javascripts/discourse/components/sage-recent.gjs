@@ -24,7 +24,7 @@ export default class SageRecent extends Component {
       const response = await ajax("/latest.json");
       const list = response.topic_list?.topics ?? [];
       this.#topics.value = list
-        .slice(0, settings.recent_limit)
+        .slice(0, 5)
         .map((t) => this.#shape(t));
     } catch {
       this.#topics.value = [];
@@ -42,11 +42,11 @@ export default class SageRecent extends Component {
   }
 
   <template>
-    <section class="sage-recent" ...attributes>
-      <h3 class="sage-recent__heading">
-        {{i18n (themePrefix "sage.recent.heading")}}
-      </h3>
-      {{#if this.topics.length}}
+    {{#if this.topics.length}}
+      <section class="sage-recent" ...attributes>
+        <h3 class="sage-recent__heading">
+          {{i18n (themePrefix "sage.recent.heading")}}
+        </h3>
         <ul class="sage-recent__list">
           {{#each this.topics as |topic|}}
             <SageKnowledgeRow
@@ -57,11 +57,10 @@ export default class SageRecent extends Component {
             />
           {{/each}}
         </ul>
-      {{else}}
-        <p class="sage-recent__empty">
-          {{i18n (themePrefix "sage.recent.empty")}}
-        </p>
-      {{/if}}
-    </section>
+        <a class="sage-see-all" href="/latest">
+          {{i18n (themePrefix "sage.recent.see_all")}}
+        </a>
+      </section>
+    {{/if}}
   </template>
 }

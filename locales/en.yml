@@ -51,6 +51,7 @@ en:
     domains:
       heading: "Browse by SAP domain"
       items: "{{count}} items"
+      see_all: "See all"
       empty: "No domains yet."
     # Collections
     collections:
@@ -73,14 +74,17 @@ en:
     # Trending
     trending:
       heading: "Trending"
+      see_all: "See all"
       empty: "Nothing trending yet."
     # Recent
     recent:
       heading: "Recently updated"
+      see_all: "See all"
       empty: "No recent activity."
     # Top unanswered questions
     unanswered:
       heading: "Top unanswered questions"
+      see_all: "See all"
       empty: "Nothing unanswered — great work!"
     # Contributors
     contributors:
