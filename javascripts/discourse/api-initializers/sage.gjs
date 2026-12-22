@@ -39,6 +39,37 @@ export default apiInitializer((api) => {
       }
   );
 
+  // "Collections" sidebar link -> the /collections gallery page, so curated
+  // collections are reachable from anywhere (not only the homepage strip).
+  api.addCommunitySectionLink(
+    (BaseSectionLink) =>
+      class extends BaseSectionLink {
+        get name() {
+          return "collections";
+        }
+
+        get href() {
+          return "/collections";
+        }
+
+        get prefixValue() {
+          return "layer-group";
+        }
+
+        get text() {
+          return i18n(themePrefix("sage.sidebar.collections"));
+        }
+
+        get title() {
+          return this.text;
+        }
+
+        get currentWhen() {
+          return this.router.currentRouteName === "sage-collections";
+        }
+      }
+  );
+
   // "Unanswered" in the discovery navigation bar -> the SAP Q&A category
   // filtered to unsolved topics. discourse-solved exposes this as a
   // ?solved=no list filter (its own breadcrumb dropdown maps unsolved->"no").

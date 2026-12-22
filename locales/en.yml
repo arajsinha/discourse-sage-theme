@@ -36,6 +36,7 @@ en:
     # Sidebar
     sidebar:
       welcome: "Welcome"
+      collections: "Collections"
     # Discovery navigation bar (Latest / New / Hot / …)
     nav:
       unanswered: "Unanswered"
