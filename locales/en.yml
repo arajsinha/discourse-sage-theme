@@ -76,11 +76,6 @@ en:
       heading: "Trending"
       see_all: "See all"
       empty: "Nothing trending yet."
-    # Recent
-    recent:
-      heading: "Recently updated"
-      see_all: "See all"
-      empty: "No recent activity."
     # Top unanswered questions
     unanswered:
       heading: "Top unanswered questions"
